@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="952" height="274" viewBox="0 0 952 274" role="img" aria-labelledby="title description">
 <title id="title">AI activity in 2026</title>
-<desc id="description">128 recorded active days through December 29, 2026. 38.31B tokens including cached input. Codex 25.38B, Claude Code 12.80B, Antigravity 122M. Each column represents one week. Larger dots show more tokens. The smallest dots indicate no recorded activity.</desc>
+<desc id="description">128 recorded active days through December 29, 2026. 38.35B tokens including cached input. Codex 25.42B, Claude Code 12.81B, Antigravity 122M. Each column represents one week. Larger dots show more tokens. The smallest dots indicate no recorded activity.</desc>
 <defs>
 <radialGradient id="light3"><stop offset="0%" stop-color="#83aade" stop-opacity=".6"/><stop offset="52%" stop-color="#83aade" stop-opacity="0.08"/><stop offset="100%" stop-color="#83aade" stop-opacity="0"/></radialGradient>
 <radialGradient id="light4"><stop offset="0%" stop-color="#b5d9f2" stop-opacity=".6"/><stop offset="52%" stop-color="#b5d9f2" stop-opacity="0.13"/><stop offset="100%" stop-color="#b5d9f2" stop-opacity="0"/></radialGradient>
@@ -10,7 +10,7 @@
 <text x="29.00" y="43.00" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="600" fill="#e4ebf5" text-anchor="start" letter-spacing="-0.45">AI activity</text>
 <path d="M155 26L155 44" fill="none" stroke="#253040" stroke-width="1.15" stroke-opacity="1"/>
 <text x="172.00" y="42.00" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#a5b2c6" text-anchor="start" letter-spacing="1.2">2026</text>
-<text x="923.00" y="41.00" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#e4ebf5" text-anchor="end" letter-spacing="0">38.31B tokens   ·   128 active days</text>
+<text x="923.00" y="41.00" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#e4ebf5" text-anchor="end" letter-spacing="0">38.35B tokens   ·   128 active days</text>
 <text x="29.00" y="119.73" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#94a5bc" text-anchor="start" letter-spacing="0">Mon</text>
 <text x="29.00" y="151.88" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#94a5bc" text-anchor="start" letter-spacing="0">Wed</text>
 <text x="29.00" y="184.03" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#94a5bc" text-anchor="start" letter-spacing="0">Fri</text>
@@ -532,9 +532,9 @@
 <circle cx="917.00" cy="131.15" r="3.71" fill="url(#inner)" fill-opacity="0.300"/>
 <path d="M29 219L923 219" fill="none" stroke="#253040" stroke-width="1" stroke-opacity="0.83"/>
 <text x="29.00" y="252.00" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" fill="#a5b2c6" text-anchor="start" letter-spacing="0">Codex</text>
-<text x="85.00" y="252.00" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" fill="#e4ebf5" text-anchor="start" letter-spacing="0">25.38B</text>
+<text x="85.00" y="252.00" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" fill="#e4ebf5" text-anchor="start" letter-spacing="0">25.42B</text>
 <text x="212.00" y="252.00" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" fill="#a5b2c6" text-anchor="start" letter-spacing="0">Claude Code</text>
-<text x="317.00" y="252.00" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" fill="#e4ebf5" text-anchor="start" letter-spacing="0">12.80B</text>
+<text x="317.00" y="252.00" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" fill="#e4ebf5" text-anchor="start" letter-spacing="0">12.81B</text>
 <text x="436.00" y="252.00" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" fill="#a5b2c6" text-anchor="start" letter-spacing="0">Antigravity</text>
 <text x="536.00" y="252.00" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" fill="#e4ebf5" text-anchor="start" letter-spacing="0">122M</text>
 <path d="M184 240L184 253" fill="none" stroke="#253040" stroke-width="1" stroke-opacity="1"/>
