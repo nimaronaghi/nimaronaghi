@@ -1,0 +1,35 @@
+name: AI activity
+on:
+  schedule:
+    - cron: '23 2 * * *'
+      timezone: America/Edmonton
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-activity
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.repository == 'nimaronaghi/nimaronaghi' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+      - name: Build both themes
+        env:
+          AI_ACTIVITY_V1: ${{ secrets.AI_ACTIVITY_V1 }}
+        run: python3 -I render.py
+      - name: Publish changed artwork
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add -- assets/ai-activity-{dark,light}.svg
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh AI activity'
+          git push origin HEAD:main
