@@ -1,4 +1,4 @@
-"""Render the two GitHub profile images from a private, year-to-date snapshot."""
+"""Render both GitHub profile themes from a private rolling activity snapshot."""
 
 import json
 import os
@@ -14,6 +14,15 @@ MONTHS = ("January", "February", "March", "April", "May", "June",
 THRESHOLDS = (0, 10_000_000, 75_000_000, 200_000_000, 500_000_000)
 RADII = (2.25, 3.25, 3.92, 4.43, 5.02, 5.66)
 ASSETS = Path(__file__).resolve().parent / "assets"
+PRIOR_WEEKS = 52
+
+
+def window_start(end):
+    """Match GitHub's grid of 52 prior weeks plus the current week to date."""
+    days = PRIOR_WEEKS * 7 + (end.weekday() + 1) % 7
+    if end.toordinal() <= days:
+        raise ValueError("Reporting period starts before the calendar")
+    return end - timedelta(days=days)
 
 
 def unique_keys(pairs):
@@ -38,12 +47,13 @@ def parse_snapshot(raw):
             or type(doc["v"]) is not int or doc["v"] != 1):
         raise ValueError("Invalid schema")
     end = parse_date(doc["through"])
-    if not isinstance(doc["days"], dict) or not 1 <= len(doc["days"]) <= 366:
+    start = window_start(end)
+    if not isinstance(doc["days"], dict) or not 1 <= len(doc["days"]) <= (end - start).days + 1:
         raise ValueError("Expected active days")
     days = {}
     for key, counts in doc["days"].items():
         day = parse_date(key)
-        if day.year != end.year or day > end:
+        if not start <= day <= end:
             raise ValueError("Date outside reporting period")
         if (not isinstance(counts, list) or len(counts) != len(CLIENTS)
                 or any(type(n) is not int or not 0 <= n < 2**63 for n in counts)
@@ -97,17 +107,24 @@ def render(end, days, *, dark):
         if level >= 4 and dark:
             circle(x, y, r * .74, "url(#inner)", .64 if level == 5 else .3)
 
-    annual = [sum(column) for column in zip(*days.values())]
-    tokens = sum(annual)
+    start = window_start(end)
+    totals = [sum(column) for column in zip(*days.values())]
+    tokens = sum(totals)
     total = f"{compact(tokens)} {'token' if tokens == 1 else 'tokens'}"
     active = len(days)
     noun = "day" if active == 1 else "days"
-    through = f"{MONTHS[end.month - 1]} {end.day:02d}, {end.year:04d}"
-    summary = ", ".join(f"{client} {compact(n)}" for client, n in zip(CLIENTS, annual))
+    def date_label(day, *, short=False):
+        month = MONTHS[day.month - 1]
+        label = f"{month[:3]} {day.day}" if short else f"{month} {day.day:02d}"
+        return f"{label}, {day.year:04d}"
+
+    period = f"{date_label(start, short=True)} – {date_label(end, short=True)}"
+    summary = ", ".join(f"{client} {compact(n)}" for client, n in zip(CLIENTS, totals))
     add('<svg xmlns="http://www.w3.org/2000/svg" width="952" height="274" '
         'viewBox="0 0 952 274" role="img" aria-labelledby="title description">')
-    add(f'<title id="title">AI activity in {end.year}</title>')
-    add(f'<desc id="description">{active} recorded active {noun} through {through}. '
+    add(f'<title id="title">AI activity, {period}</title>')
+    add(f'<desc id="description">{active} recorded active {noun} from '
+        f'{date_label(start)} through {date_label(end)}. '
         f'{total} including cached input. {summary}. Each column represents one week. '
         'Larger dots show more tokens. The smallest dots indicate no recorded activity.</desc>')
     add('<defs>')
@@ -123,19 +140,15 @@ def render(end, days, *, dark):
         f'stroke="{rule}" stroke-width="1.2"/>')
     text(29, 43, "AI activity", 24, ink, 600, spacing=-.45)
     line(155, 26, 155, 44, width=1.15)
-    text(172, 42, end.year, 17, muted, spacing=1.2)
+    text(172, 42, period, 16, muted)
     text(923, 41, f"{total}   ·   {active} active {noun}", 17, ink, anchor="end")
 
-    # Reserve space for the entire year, including a possible 54th Sunday column.
-    start = date(end.year, 1, 1)
-    offset = (start.weekday() + 1) % 7
-    last_column = ((date(end.year, 12, 31) - start).days + offset) // 7
-    step = (917 - 81) / last_column
+    step = (917 - 81) / PRIOR_WEEKS
     for row, label in ((1, "Mon"), (3, "Wed"), (5, "Fri")):
         text(29, 99 + step * row + 4.65, label, 14, dim)
     for i in range((end - start).days + 1):
         day = start + timedelta(days=i)
-        column, row = divmod(i + offset, 7)
+        column, row = divmod(i, 7)
         x, y = 81 + step * column, 99 + step * row
         if day.day == 1:
             text(x - 5, 77, MONTHS[day.month - 1][:3], 14, dim)
@@ -143,7 +156,7 @@ def render(end, days, *, dark):
         dot(x, y, sum(count > threshold for threshold in THRESHOLDS))
 
     line(29, 219, 923, 219, .83)
-    for x, dx, name, count in zip((29, 212, 436), (56, 105, 100), CLIENTS, annual):
+    for x, dx, name, count in zip((29, 212, 436), (56, 105, 100), CLIENTS, totals):
         text(x, 252, name, 16, muted)
         text(x + dx, 252, compact(count), 16, ink, 600)
     for x in (184, 407):
